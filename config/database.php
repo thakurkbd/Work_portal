@@ -44,6 +44,9 @@ if ($sslCa !== false && $sslCa !== '') {
         $pdoOptions[PDO::MYSQL_ATTR_SSL_CA] = $sslCa;
     }
 } elseif (filter_var(getenv('DB_SSL') ?: 'false', FILTER_VALIDATE_BOOLEAN)) {
+    if (file_exists('/etc/ssl/certs/ca-certificates.crt')) {
+        $pdoOptions[PDO::MYSQL_ATTR_SSL_CA] = '/etc/ssl/certs/ca-certificates.crt';
+    }
     $pdoOptions[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
 }
 
