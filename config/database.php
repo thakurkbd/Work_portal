@@ -8,11 +8,14 @@ if (file_exists(__DIR__ . '/database.local.php')) {
     require_once __DIR__ . '/database.local.php';
 }
 
-defined('DB_HOST') || define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
-defined('DB_PORT') || define('DB_PORT', getenv('DB_PORT') ?: '3306');
-defined('DB_USER') || define('DB_USER', getenv('DB_USER') ?: 'root');
-defined('DB_PASS') || define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : '');
-defined('DB_NAME') || define('DB_NAME', getenv('DB_NAME') ?: 'work_portal');
+$dbUrl = getenv('MYSQL_URL') ?: getenv('DATABASE_URL');
+$parsedUrl = ($dbUrl && str_starts_with($dbUrl, 'mysql://')) ? parse_url($dbUrl) : false;
+
+defined('DB_HOST') || define('DB_HOST', getenv('DB_HOST') ?: ($parsedUrl['host'] ?? 'localhost'));
+defined('DB_PORT') || define('DB_PORT', getenv('DB_PORT') ?: (isset($parsedUrl['port']) ? (string)$parsedUrl['port'] : '3306'));
+defined('DB_USER') || define('DB_USER', getenv('DB_USER') ?: (isset($parsedUrl['user']) ? urldecode($parsedUrl['user']) : 'root'));
+defined('DB_PASS') || define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : (isset($parsedUrl['pass']) ? urldecode($parsedUrl['pass']) : ''));
+defined('DB_NAME') || define('DB_NAME', getenv('DB_NAME') ?: (isset($parsedUrl['path']) ? ltrim($parsedUrl['path'], '/') : 'work_portal'));
 
 defined('ADMIN_EMAIL') || define('ADMIN_EMAIL', getenv('ADMIN_EMAIL') ?: 'admin@example.com');
 defined('SITE_NAME') || define('SITE_NAME', getenv('SITE_NAME') ?: 'Work Management Portal');
@@ -62,8 +65,16 @@ try {
     $isProd = (defined('APP_ENV') && APP_ENV === 'production')
         || (getenv('APP_ENV') === 'production')
         || (bool)getenv('VERCEL');
-    if ($isProd) {
+    $isDebug = (defined('APP_DEBUG') && APP_DEBUG)
+        || filter_var(getenv('APP_DEBUG') ?: 'false', FILTER_VALIDATE_BOOLEAN);
+    if ($isProd && !$isDebug) {
         http_response_code(503);
+        $hasDbConfig = (getenv('DB_HOST') !== false && getenv('DB_HOST') !== '')
+            || (getenv('MYSQL_URL') !== false && getenv('MYSQL_URL') !== '')
+            || (getenv('DATABASE_URL') !== false && getenv('DATABASE_URL') !== '');
+        if (!$hasDbConfig) {
+            die("Database not configured yet: please set DB_HOST, DB_PORT, DB_USER, DB_PASS, DB_NAME (or MYSQL_URL) in Vercel Environment Variables and redeploy.");
+        }
         die("Service temporarily unavailable. Database connection could not be established.");
     }
     die("Database connection failed: " . $e->getMessage());
