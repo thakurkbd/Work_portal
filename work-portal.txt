@@ -1,0 +1,24 @@
+work-portal/
+├── config/
+│   └── database.php
+├── includes/
+│   ├── header.php
+│   ├── footer.php
+│   └── functions.php
+├── admin/
+│   ├── login.php
+│   ├── verify-otp.php
+│   ├── logout.php
+│   ├── dashboard.php
+│   ├── tasks.php
+│   ├── add-task.php
+│   ├── edit-task.php
+│   ├── delete-task.php
+│   ├── reports.php
+│   └── settings.php
+├── assets/
+│   ├── css/style.css
+│   └── js/script.js
+├── database/
+│   └── work_portal.sql
+└── index.php

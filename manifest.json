@@ -1,0 +1,88 @@
+{
+  "name": "Work Portal — Careers & Jobs",
+  "short_name": "Work Portal",
+  "description": "Build your career with us. Explore jobs, blog, and more.",
+  "start_url": "/work-portal/public/index.php",
+  "scope": "/work-portal/public/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#2563EB",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["business", "productivity", "career"],
+  "icons": [
+    {
+      "src": "/work-portal/public/assets/icons/icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/work-portal/public/assets/icons/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/work-portal/public/assets/icons/icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/work-portal/public/assets/icons/icon-144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/work-portal/public/assets/icons/icon-152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/work-portal/public/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/work-portal/public/assets/icons/icon-384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/work-portal/public/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Browse Jobs",
+      "short_name": "Jobs",
+      "description": "View all open positions",
+      "url": "/work-portal/public/careers.php",
+      "icons": [{ "src": "/work-portal/public/assets/icons/icon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Blog",
+      "short_name": "Blog",
+      "description": "Read latest insights",
+      "url": "/work-portal/public/blog.php",
+      "icons": [{ "src": "/work-portal/public/assets/icons/icon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Track Application",
+      "short_name": "Track",
+      "description": "Check your application status",
+      "url": "/work-portal/public/track-application.php",
+      "icons": [{ "src": "/work-portal/public/assets/icons/icon-96.png", "sizes": "96x96" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

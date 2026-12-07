@@ -1,0 +1,21 @@
+# Local & runtime directories
+.claude/
+sessions/
+logs/
+backups/
+admin/backup_*.sql
+
+# Sensitive config & environment files
+config/database.local.php
+.env
+.env.*
+
+# Personal uploads (keep branding assets)
+uploads/resumes/
+uploads/chat/
+uploads/avatars/
+
+# Installers & OS junk
+vendor/PHPMailer/PHPMailer/Composer-Setup.exe
+.DS_Store
+Thumbs.db

@@ -1,0 +1,190 @@
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: #e2e8f0;
+    padding: 20px;
+    color: #1e293b;
+}
+.toolbar {
+    max-width: 900px;
+    margin: 0 auto 20px;
+    display: flex;
+    gap: 12px;
+    background: #fff;
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.toolbar button, .toolbar a {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.btn-print { background: linear-gradient(135deg, #1B365D, #2563EB); color: #fff; }
+.btn-back { background: #f1f5f9; color: #475569; }
+
+.payslip {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.payslip-header {
+    background: linear-gradient(135deg, #1B365D, #2563EB);
+    color: #fff;
+    padding: 30px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.company-info h1 {
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+}
+.company-info p { font-size: 12px; opacity: 0.9; margin: 0; }
+.payslip-title {
+    text-align: right;
+}
+.payslip-title h2 {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    opacity: 0.9;
+    margin-bottom: 4px;
+}
+.payslip-title p {
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+.payslip-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 30px 40px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+.info-group h3 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748b;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 13px;
+}
+.info-row .label { color: #64748b; }
+.info-row .value { font-weight: 700; color: #1e293b; text-align: right; }
+
+.salary-table {
+    padding: 30px 40px;
+}
+.salary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+.section h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 800;
+    padding: 10px 14px;
+    background: #eff6ff;
+    color: #1e40af;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+.section.deductions h4 {
+    background: #fee2e2;
+    color: #991b1b;
+}
+.line-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 14px;
+    font-size: 13px;
+    border-bottom: 1px dashed #f1f5f9;
+}
+.line-item .name { color: #475569; }
+.line-item .value { font-weight: 700; color: #1e293b; }
+.section-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-weight: 800;
+    font-size: 14px;
+    border-top: 2px solid #e2e8f0;
+}
+.section.earnings .section-total { color: #059669; }
+.section.deductions .section-total { color: #dc2626; }
+
+.net-pay-banner {
+    margin: 0 40px 30px;
+    padding: 24px 30px;
+    background: linear-gradient(135deg, #065f46, #10b981);
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+}
+.net-pay-banner .label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    opacity: 0.9;
+    text-transform: uppercase;
+}
+.net-pay-banner .value {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-top: 4px;
+}
+.net-pay-banner .words {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-top: 6px;
+    font-style: italic;
+    max-width: 400px;
+}
+
+.payslip-footer {
+    padding: 20px 40px;
+    background: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+}
+
+@media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none; }
+    .payslip { box-shadow: none; border-radius: 0; }
+}

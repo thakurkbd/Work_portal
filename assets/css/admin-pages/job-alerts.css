@@ -1,0 +1,6 @@
+
+.quick-tab { padding: 8px 14px; background: #fff; border-radius: 10px; font-size: 13px; font-weight: 500; color: #475569; border: 1px solid #e2e8f0; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.quick-tab:hover { background: #f1f5f9; color: #1e293b; }
+.quick-tab.active { background: #2563EB; color: #fff; border-color: #2563EB; }
+.quick-tab .count { background: rgba(0,0,0,0.08); padding: 1px 7px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+.quick-tab.active .count { background: rgba(255,255,255,0.25); }

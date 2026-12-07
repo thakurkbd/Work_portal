@@ -1,0 +1,30 @@
+
+.imp-page { padding: 20px 24px 80px; background: var(--mar-bg, #f6f8fc); min-height: calc(100vh - 70px); }
+.imp-hero { background: linear-gradient(135deg, #10b981 0%, #059669 55%, #047857 100%); border-radius: 22px; padding: 26px 32px; color: #fff; margin-bottom: 20px; box-shadow: 0 20px 50px rgba(16,185,129,0.22); position: relative; overflow: hidden; }
+.imp-hero::before { content:''; position:absolute; top:-60%; right:-5%; width:500px; height:500px; background: radial-gradient(circle, rgba(255,255,255,0.14), transparent 60%); border-radius:50%; }
+.imp-hero h1 { font-size: 26px; font-weight: 900; margin: 0 0 6px; color: #fff; }
+.imp-hero p { margin: 0; opacity: 0.9; font-size: 13.5px; }
+.imp-back { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25); color:#fff; border-radius:10px; font-size:12.5px; font-weight:700; text-decoration:none; margin-bottom:14px; }
+.imp-back:hover { background:rgba(255,255,255,0.25); color:#fff; }
+.imp-card { background: #fff; border-radius: 16px; border: 1px solid #e8edf5; padding: 24px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+.imp-drop { border: 2.5px dashed #cbd5e1; border-radius: 16px; padding: 46px 20px; text-align: center; cursor: pointer; transition: all 0.25s; background: #f8fafc; }
+.imp-drop:hover, .imp-drop.drag { border-color: #10b981; background: rgba(16,185,129,0.06); }
+.imp-drop i { font-size: 48px; color: #10b981; display: block; margin-bottom: 12px; }
+.imp-drop-title { font-size: 16px; font-weight: 800; color: #0a0f1a; margin-bottom: 4px; }
+.imp-drop-sub { font-size: 12.5px; color: #64748b; }
+.imp-file-info { display: none; align-items: center; gap: 12px; padding: 14px 16px; background: rgba(16,185,129,0.08); border: 1.5px solid rgba(16,185,129,0.25); border-radius: 12px; margin-top: 14px; }
+.imp-file-info.show { display: flex; }
+.imp-btn { padding: 12px 24px; border-radius: 10px; font-weight: 800; font-size: 13.5px; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 8px; font-family: inherit; }
+.imp-btn.primary { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 8px 20px rgba(16,185,129,0.3); }
+.imp-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(16,185,129,0.4); color:#fff; }
+.imp-btn.ghost { background: #f1f5f9; color: #64748b; }
+.imp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.imp-table th { text-align: left; padding: 11px 14px; background: #f8fafc; font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #e8edf5; }
+.imp-table td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; }
+.imp-table tr:hover { background: #f8fafc; }
+.imp-badge { padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 800; }
+.imp-badge.g { background: rgba(16,185,129,0.15); color: #059669; }
+.imp-badge.a { background: rgba(245,158,11,0.15); color: #d97706; }
+.imp-badge.r { background: rgba(220,38,38,0.15); color: #dc2626; }
+.imp-template { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 14px 18px; margin-top: 14px; font-size: 12.5px; color: #1e40af; line-height: 1.8; }
+.imp-template code { background: #fff; padding: 2px 8px; border-radius: 5px; font-weight: 700; color: #1e40af; }

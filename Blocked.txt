@@ -1,0 +1,194 @@
+
+### Kanban Board
+- Drag & drop tasks between columns
+- Auto-updates status
+
+### Time Tracking
+1. Open task detail
+2. Click **Start Timer**
+3. Work...
+4. Click **Stop Timer**
+5. Total time logged automatically
+
+---
+
+## 👥 4. Employees
+
+### Add Employee
+1. Employees → **Add Employee**
+2. Fill form + upload photo
+3. Set role (Super Admin / Admin / Manager / Employee / Viewer)
+4. Save
+
+### Employee Profile Shows
+- Personal info
+- Task stats
+- Performance %
+- Recent activity
+
+---
+
+## 🏢 5. Departments
+
+- Add/Edit/Delete departments
+- Assign department head
+- See employee + task counts per department
+
+---
+
+## 💬 6. Chat
+
+### Start Chat
+1. Click **+** button in chat sidebar
+2. Search user
+3. Click to start conversation
+
+### Features
+- Real-time messaging (3 sec polling)
+- File sharing (up to 10 MB)
+- Typing indicator
+- Unread badges
+
+---
+
+## 📢 7. Announcements
+
+- Admin can create company-wide announcements
+- Types: General, Important, Holiday, System
+- Target: All / Department / Role / User
+
+---
+
+## 📚 8. Knowledge Base
+
+- Company policies, SOPs, FAQs
+- Categories: HR Policies, How To, Guidelines
+- Full-text search
+- Admin can add articles
+
+---
+
+## 🕐 9. Attendance
+
+### Daily Check-In
+1. Go to **Attendance**
+2. Click **Check In Now**
+3. Live timer starts
+4. Click **Check Out** at end of day
+
+### Features
+- Auto-late detection (after 9:30 AM)
+- Overtime calculation
+- Monthly calendar view
+- Detailed reports
+
+---
+
+## 🏖️ 10. Leave Management
+
+### Request Leave
+1. **Request Leave**
+2. Select type (CL/SL/EL/etc.)
+3. Choose dates
+4. Add reason
+5. Submit
+
+### Approval (Manager)
+1. **Leave Approvals**
+2. Review request
+3. Approve / Reject (with reason)
+
+### Leave Balance
+- See available days per type
+- Track used + pending
+
+---
+
+## 📁 11. Projects
+
+### Create Project
+1. **Projects → New Project**
+2. Fill details + team members
+3. Set budget, timeline
+4. Save
+
+### Project Dashboard Shows
+- Task stats
+- Team members
+- Progress %
+- Activity log
+
+---
+
+## ⚙️ 12. System Settings
+
+**Groups:**
+- General (company info)
+- Appearance (theme, colors)
+- Email (SMTP config)
+- Notifications
+- File Uploads
+- Security
+- System
+
+---
+
+## 🌙 13. Dark Mode
+
+Click **🌙 icon** in topbar to toggle.
+
+Setting saved automatically.
+
+---
+
+## 🔔 14. Notifications
+
+- Bell icon shows unread count
+- Click to see recent
+- View All → Full page
+- Auto-dismiss after 5 seconds
+
+---
+
+## 📤 15. Reports & Export
+
+### CSV Export
+1. **Export**
+2. Select filters (date range, department)
+3. Click **Download CSV**
+4. Opens in Excel
+
+### Print Report
+Click **Print** on any report page.
+
+---
+
+## 🔐 16. Security Tips
+
+- Password: Min 8 chars, 1 uppercase, 1 lowercase, 1 number
+- Session timeout: 2 hours
+- Max login attempts: 5 (then 30 min lockout)
+- Always logout when done
+
+---
+
+## 🆘 17. Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| OTP not received | Check spam folder, verify App Password |
+| Login fails | Reset password, check rate limit |
+| File upload fails | Check size (<10MB) + extension |
+| Page slow | Clear browser cache, check internet |
+| Charts not loading | Refresh page, check CDN access |
+
+---
+
+## 📞 Support
+
+- Email: sahilthakur4114@gmail.com
+- Emergency: Check system status
+
+---
+
+**End of Manual**

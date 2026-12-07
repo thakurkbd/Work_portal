@@ -1,0 +1,1 @@
+<script src="/work-portal/public/assets/js/dark-mode.js?v=1"></script>

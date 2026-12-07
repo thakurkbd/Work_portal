@@ -1,0 +1,1 @@
+<script src="/work-portal/public/assets/js/service-worker-register.js?v=1"></script>

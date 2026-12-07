@@ -1,0 +1,82 @@
+@media print {
+    .print-month-row th {
+        background: #e8ecf1 !important;
+        border: 1px solid #444;
+        padding: 4px 3px;
+        text-align: center;
+        font-weight: 900;
+        font-size: 8px;
+        color: #111;
+    }
+
+    .print-calendar-code {
+        display: block;
+        margin-top: 1px;
+        font-size: 6px;
+        font-weight: 900;
+        line-height: 1;
+        color: #991b1b;
+    }
+
+    .print-col-headers th.saturday-print .print-calendar-code,
+    .legend-code.sat {
+        color: #92400e;
+    }
+
+    .print-col-headers th.sunday-print .print-calendar-code,
+    .legend-code.sun {
+        color: #991b1b;
+    }
+
+    .print-col-headers th.restricted-print {
+        background: #dcfce7 !important;
+        color: #166534 !important;
+    }
+
+    .print-col-headers th.restricted-print .print-calendar-code,
+    .legend-code.rh {
+        color: #166534;
+    }
+
+    .legend-code.gh {
+        background: #fed7aa !important;
+        color: #9a3412 !important;
+    }
+
+    .legend-code.rh {
+        background: #dcfce7 !important;
+    }
+
+    .legend-code.sat {
+        background: #fde68a !important;
+    }
+
+    .legend-code.sun {
+        background: #fecaca !important;
+    }
+
+    .print-table td.GH {
+        background: #fed7aa !important;
+        color: #9a3412 !important;
+    }
+
+    .print-table td.RH {
+        background: #dcfce7 !important;
+        color: #166534 !important;
+    }
+
+    .print-table td.SAT {
+        background: #fef3c7 !important;
+        color: #92400e !important;
+    }
+
+    .print-table td.SUN {
+        background: #fecaca !important;
+        color: #991b1b !important;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}

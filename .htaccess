@@ -1,0 +1,18 @@
+Options -Indexes -MultiViews
+RewriteEngine On
+RewriteBase /work-portal/
+
+# Keep private project files and folders inaccessible over HTTP.
+<FilesMatch "(?i)(^\.htaccess(?:\.txt)?$|\.(?:env|md|log|sql)$)">
+    Require all denied
+</FilesMatch>
+RewriteRule ^(?:config|includes|logs|backups|sessions)(?:/|$) - [F,L,NC]
+
+# Keep PHP files as the implementation, but expose extensionless URLs.
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.php(?:[?\s]) [NC]
+RewriteRule ^(.+)\.php$ /work-portal/$1 [R=308,L,NE]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+?)/?$ $1.php [L]

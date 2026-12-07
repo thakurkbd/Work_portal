@@ -1,0 +1,35 @@
+
+.lv-page { padding: 20px 24px 80px; background: #f6f8fc; min-height: calc(100vh - 70px); }
+.lv-hero { background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 55%, #075985 100%); border-radius: 22px; padding: 26px 32px; color: #fff; margin-bottom: 20px; box-shadow: 0 20px 50px rgba(3,105,161,0.22); }
+.lv-hero h1 { font-size: 26px; font-weight: 900; margin: 0 0 6px; }
+.lv-hero p { margin: 0; opacity: 0.9; font-size: 13.5px; }
+.lv-back { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25); color:#fff; border-radius:10px; font-size:12.5px; font-weight:700; text-decoration:none; margin-bottom:14px; }
+.lv-tabs { display: flex; gap: 6px; margin-bottom: 18px; background: #fff; padding: 6px; border-radius: 12px; border: 1px solid #e8edf5; }
+.lv-tab { padding: 10px 20px; border-radius: 9px; font-size: 13px; font-weight: 700; color: #64748b; text-decoration: none; }
+.lv-tab.active { background: linear-gradient(135deg, #0ea5e9, #0369a1); color: #fff; }
+.lv-tab .cnt { background: rgba(255,255,255,0.3); padding: 1px 8px; border-radius: 20px; font-size: 11px; margin-left: 6px; }
+.lv-tab:not(.active) .cnt { background: #f1f5f9; color: #64748b; }
+.lv-card { background: #fff; border-radius: 14px; border: 1px solid #e8edf5; padding: 0; overflow: hidden; margin-bottom: 18px; }
+.lv-row { padding: 16px 20px; border-bottom: 1px solid #f1f5f9; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.lv-row:hover { background: #f8fafc; }
+.lv-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.lv-info { flex: 1; min-width: 220px; }
+.lv-name { font-size: 14px; font-weight: 800; color: #0a0f1a; }
+.lv-range { font-size: 12px; color: #64748b; margin-top: 3px; }
+.lv-range strong { color: #0369a1; font-family: monospace; }
+.lv-days { background: #e0f2fe; color: #0369a1; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 800; }
+.lv-reason { font-size: 12.5px; color: #475569; margin-top: 6px; font-style: italic; }
+.lv-badge { padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.lv-badge.pending { background: rgba(245,158,11,0.15); color: #d97706; }
+.lv-badge.approved { background: rgba(16,185,129,0.15); color: #059669; }
+.lv-badge.rejected { background: rgba(220,38,38,0.15); color: #dc2626; }
+.lv-actions { display: flex; gap: 6px; }
+.lv-btn { padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; border: none; font-family: inherit; }
+.lv-btn.approve { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+.lv-btn.reject { background: #fee2e2; color: #dc2626; }
+.lv-form-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+@media (max-width: 900px) { .lv-form-grid { grid-template-columns: 1fr; } }
+.lv-field label { display: block; font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; margin-bottom: 5px; }
+.lv-field input, .lv-field select { width: 100%; padding: 10px; border: 1.5px solid #e8edf5; border-radius: 10px; font-size: 13px; font-family: inherit; }
+.lv-empty { padding: 70px 20px; text-align: center; color: #94a3b8; }
+.lv-empty i { font-size: 60px; opacity: 0.3; display: block; margin-bottom: 12px; }

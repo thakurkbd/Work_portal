@@ -1,0 +1,127 @@
+[data-theme="dark"] {
+    --navy-900: #0a0f1a;
+    --navy-800: #0f1a2e;
+    --navy-700: #162239;
+    --gray-50: #0f172a;
+    --gray-100: #1e293b;
+    --gray-200: #334155;
+    --gray-300: #475569;
+    --gray-400: #64748b;
+    --gray-500: #94a3b8;
+    --gray-600: #cbd5e1;
+    --gray-700: #e2e8f0;
+    --gray-800: #f1f5f9;
+    --gray-900: #f8fafc;
+}
+
+[data-theme="dark"] body {
+    background: #0a0f1a;
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .sidebar {
+    background: linear-gradient(180deg, #0a0f1a 0%, #050810 100%);
+}
+
+[data-theme="dark"] .topbar,
+[data-theme="dark"] .card,
+[data-theme="dark"] .card-header {
+    background: #0f1a2e;
+    border-color: #1e293b;
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .card-title,
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3,
+[data-theme="dark"] h4, [data-theme="dark"] h5, [data-theme="dark"] h6 {
+    color: #f8fafc;
+}
+
+[data-theme="dark"] .modern-table thead th {
+    background: #1e293b;
+    color: #94a3b8;
+    border-color: #334155;
+}
+
+[data-theme="dark"] .modern-table tbody td {
+    border-color: #1e293b;
+    color: #cbd5e1;
+}
+
+[data-theme="dark"] .modern-table tbody tr:hover {
+    background: #1e293b;
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-color: #3b82f6;
+}
+
+[data-theme="dark"] .dropdown-menu {
+    background: #0f1a2e;
+    border-color: #1e293b;
+}
+
+[data-theme="dark"] .dropdown-item {
+    color: #cbd5e1;
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+    background: #1e293b;
+    color: #f8fafc;
+}
+
+[data-theme="dark"] .text-muted {
+    color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .btn-light {
+    background: #1e293b;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+[data-theme="dark"] .btn-light:hover {
+    background: #334155;
+    color: #f8fafc;
+}
+
+[data-theme="dark"] .progress-modern {
+    background: #1e293b;
+}
+
+[data-theme="dark"] .chat-sidebar,
+[data-theme="dark"] .chat-main,
+[data-theme="dark"] .chat-header,
+[data-theme="dark"] .chat-input-area {
+    background: #0f1a2e;
+    border-color: #1e293b;
+}
+
+[data-theme="dark"] .chat-messages {
+    background: #0a0f1a;
+}
+
+[data-theme="dark"] .chat-msg-content {
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .notif-header,
+[data-theme="dark"] .notif-footer {
+    background: #0a0f1a;
+    border-color: #1e293b;
+}
+
+[data-theme="dark"] .notif-item:hover {
+    background: #1e293b;
+}
