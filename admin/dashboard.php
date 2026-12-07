@@ -186,7 +186,7 @@ $userLoginStats = safeFetchAll($pdo, "
     LEFT JOIN login_logs ll ON ll.user_id = u.id
     LEFT JOIN departments d ON u.department_id = d.id
     WHERE u.deleted_at IS NULL
-    GROUP BY u.id
+    GROUP BY u.id, d.name
     ORDER BY successful_logins DESC, total_logins DESC
     LIMIT 5
 ");
@@ -228,7 +228,7 @@ $topPerformers = safeFetchAll($pdo, "
     LEFT JOIN statuses s ON t.status_id = s.id
     WHERE u.is_active = 1 AND u.deleted_at IS NULL
     GROUP BY u.id
-    HAVING total > 0
+    HAVING COUNT(t.id) > 0
     ORDER BY completed DESC, rate DESC
     LIMIT 5
 ");
@@ -237,7 +237,7 @@ $statusChart = safeFetchAll($pdo, "
     SELECT s.name, COUNT(t.id) AS count
     FROM statuses s
     LEFT JOIN tasks t ON t.status_id = s.id AND t.deleted_at IS NULL
-    GROUP BY s.id, s.name HAVING count > 0 ORDER BY count DESC
+    GROUP BY s.id, s.name HAVING COUNT(t.id) > 0 ORDER BY count DESC
 ");
 
 $priorityChart = safeFetchAll($pdo, "
@@ -257,7 +257,7 @@ $monthlyTrend = safeFetchAll($pdo, "
     FROM tasks t
     LEFT JOIN statuses s ON t.status_id = s.id
     WHERE t.created_at >= DATE_SUB(NOW(), INTERVAL 6 MONTH) AND t.deleted_at IS NULL
-    GROUP BY DATE_FORMAT(t.created_at, '%Y-%m')
+    GROUP BY DATE_FORMAT(t.created_at, '%Y-%m'), DATE_FORMAT(t.created_at, '%b')
     ORDER BY ym ASC
 ");
 
@@ -269,7 +269,7 @@ $loginTrend = safeFetchAll($pdo, "
         SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) AS failed
     FROM login_logs
     WHERE created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)
-    GROUP BY DATE(created_at)
+    GROUP BY DATE(created_at), DATE_FORMAT(created_at, '%a')
     ORDER BY login_date ASC
 ");
 
@@ -279,7 +279,7 @@ $deptChart = safeFetchAll($pdo, "
     FROM departments d
     LEFT JOIN tasks t ON t.department_id = d.id AND t.deleted_at IS NULL
     LEFT JOIN statuses s ON t.status_id = s.id
-    GROUP BY d.id, d.name HAVING total > 0
+    GROUP BY d.id, d.name HAVING COUNT(t.id) > 0
     ORDER BY total DESC LIMIT 6
 ");
 

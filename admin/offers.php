@@ -239,7 +239,7 @@ try {
         $stats[$s] = (int)$pdo->query("SELECT COUNT(*) FROM offer_letters WHERE status = '$s'")->fetchColumn();
     }
     $stats['this_month'] = (int)$pdo->query("SELECT COUNT(*) FROM offer_letters WHERE MONTH(created_at) = MONTH(NOW()) AND YEAR(created_at) = YEAR(NOW())")->fetchColumn();
-    $stats['last_month'] = (int)$pdo->query("SELECT COUNT(*) FROM offer_letters WHERE MONTH(created_at) = MONTH(NOW() - INTERVAL 1 MONTH) AND YEAR(created_at) = YEAR(NOW() - INTERVAL 1 MONTH)")->fetchColumn();
+    $stats['last_month'] = (int)$pdo->query("SELECT COUNT(*) FROM offer_letters WHERE MONTH(created_at) = MONTH(DATE_SUB(NOW(), INTERVAL 1 MONTH)) AND YEAR(created_at) = YEAR(DATE_SUB(NOW(), INTERVAL 1 MONTH))")->fetchColumn();
 
     $avgCtc = $pdo->query("SELECT AVG(ctc) FROM offer_letters WHERE ctc > 0")->fetchColumn();
     $stats['avg_ctc'] = $avgCtc ? round((float)$avgCtc) : 0;

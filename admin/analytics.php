@@ -205,7 +205,7 @@ $statusDist = q($pdo, "
     LEFT JOIN users u ON t.assignee_id = u.id
     WHERE 1=1 $deptCond
     GROUP BY s.id, s.name
-    HAVING cnt > 0
+    HAVING COUNT(t.id) > 0
     ORDER BY cnt DESC
 ");
 
@@ -232,7 +232,7 @@ $deptPerf = q($pdo, "
     LEFT JOIN statuses s ON t.status_id = s.id
     WHERE d.is_active = 1
     GROUP BY d.id, d.name
-    HAVING total > 0
+    HAVING COUNT(t.id) > 0
     ORDER BY total DESC
     LIMIT 8
 ", [':from' => $fromDate]);
@@ -303,7 +303,7 @@ $topPerformers = q($pdo, "
     WHERE s.name = 'Completed' AND t.deleted_at IS NULL
       AND DATE(t.completed_at) >= :from
       $deptCond
-    GROUP BY u.id
+    GROUP BY u.id, d.name
     ORDER BY completed DESC
     LIMIT 5
 ", [':from' => $fromDate]);
@@ -321,7 +321,7 @@ $monthlyTrend = q($pdo, "
     WHERE t.deleted_at IS NULL
       AND DATE(t.created_at) >= DATE_SUB(CURDATE(), INTERVAL 12 MONTH)
       $deptCond
-    GROUP BY DATE_FORMAT(t.created_at, '%Y-%m')
+    GROUP BY DATE_FORMAT(t.created_at, '%Y-%m'), DATE_FORMAT(t.created_at, '%b')
     ORDER BY ym ASC
 ");
 

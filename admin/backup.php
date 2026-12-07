@@ -54,22 +54,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'gener
 
         // Fallback: PHP-based dump
         if (!$usedMysqldump) {
+            $isPg = defined('DB_DRIVER') && DB_DRIVER === 'pgsql';
             $tables = $pdo->query("SHOW TABLES")->fetchAll(PDO::FETCH_COLUMN);
             $out  = "-- Work Portal Backup\n";
             $out .= "-- Date: " . date('Y-m-d H:i:s') . "\n";
-            $out .= "-- Engine: PHP Fallback\n\n";
-            $out .= "SET FOREIGN_KEY_CHECKS=0;\n";
-            $out .= "SET SQL_MODE='NO_AUTO_VALUE_ON_ZERO';\n";
-            $out .= "SET time_zone='+00:00';\n\n";
+            $out .= "-- Engine: PHP Fallback (" . ($isPg ? 'PostgreSQL' : 'MySQL') . ")\n\n";
+            if ($isPg) {
+                $out .= "BEGIN;\n\n";
+            } else {
+                $out .= "SET FOREIGN_KEY_CHECKS=0;\n";
+                $out .= "SET SQL_MODE='NO_AUTO_VALUE_ON_ZERO';\n";
+                $out .= "SET time_zone='+00:00';\n\n";
+            }
 
             foreach ($tables as $t) {
-                $create = $pdo->query("SHOW CREATE TABLE `$t`")->fetch();
-                $out .= "DROP TABLE IF EXISTS `$t`;\n";
-                $out .= ($create['Create Table'] ?? $create[1]) . ";\n\n";
+                if (!$isPg) {
+                    $create = $pdo->query("SHOW CREATE TABLE `$t`")->fetch();
+                    $out .= "DROP TABLE IF EXISTS `$t`;\n";
+                    $out .= ($create['Create Table'] ?? $create[1]) . ";\n\n";
+                }
 
-                $rows = $pdo->query("SELECT * FROM `$t`")->fetchAll(PDO::FETCH_ASSOC);
+                $qTbl = $isPg ? "\"$t\"" : "`$t`";
+                $rows = $pdo->query("SELECT * FROM $qTbl")->fetchAll(PDO::FETCH_ASSOC);
                 if (!empty($rows)) {
-                    // Batch inserts for performance
                     $batch = [];
                     foreach ($rows as $r) {
                         $vals = array_map(
@@ -79,18 +86,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'gener
                         $batch[] = '(' . implode(',', $vals) . ')';
 
                         if (count($batch) >= 100) {
-                            $out .= "INSERT INTO `$t` VALUES " . implode(",\n", $batch) . ";\n";
+                            $out .= "INSERT INTO $qTbl VALUES " . implode(",\n", $batch) . ";\n";
                             $batch = [];
                         }
                     }
                     if (!empty($batch)) {
-                        $out .= "INSERT INTO `$t` VALUES " . implode(",\n", $batch) . ";\n";
+                        $out .= "INSERT INTO $qTbl VALUES " . implode(",\n", $batch) . ";\n";
                     }
                     $out .= "\n";
                 }
             }
 
-            $out .= "SET FOREIGN_KEY_CHECKS=1;\n";
+            $out .= $isPg ? "COMMIT;\n" : "SET FOREIGN_KEY_CHECKS=1;\n";
 
             if (file_put_contents($filepath, $out) === false) {
                 throw new Exception('Failed to write backup file');

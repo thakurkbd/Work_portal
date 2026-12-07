@@ -63,7 +63,7 @@ $leaders = $pdo->query("
     WHERE s.name = 'Completed' AND t.deleted_at IS NULL
       $currentWhere
       $deptCond
-    GROUP BY u.id
+    GROUP BY u.id, d.name, d.id
     ORDER BY completed DESC, avg_hours ASC
     LIMIT 50
 ")->fetchAll();

@@ -5,9 +5,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libfreetype6-dev \
     libjpeg62-turbo-dev \
     libpng-dev \
+    libpq-dev \
     libzip-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install -j"$(nproc)" pdo_mysql mysqli zip gd opcache \
+    && docker-php-ext-install -j"$(nproc)" pdo_mysql pdo_pgsql pgsql mysqli zip gd opcache \
     && rm -rf /var/lib/apt/lists/*
 
 # Enable Apache modules required by .htaccess

@@ -26,7 +26,7 @@ $category = $pdo->query("
     LEFT JOIN tasks t ON t.category_id = c.id
     LEFT JOIN statuses s ON t.status_id = s.id
     GROUP BY c.id, c.name
-    HAVING total > 0
+    HAVING COUNT(t.id) > 0
     ORDER BY total DESC
 ")->fetchAll();
 

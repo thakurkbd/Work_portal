@@ -188,8 +188,8 @@ if ($reportType === 'summary') {
             WHERE u.is_active = 1 AND u.deleted_at IS NULL
             " . ($deptId && $hasDeptId ? "AND u.department_id = ?" : "") . "
             " . ($employeeId ? "AND u.id = ?" : "") . "
-            GROUP BY u.id
-            HAVING total_days > 0
+            GROUP BY u.id" . ($hasDeptId ? ", d.name" : "") . "
+            HAVING COUNT(a.id) > 0
             ORDER BY present DESC, total_hours DESC
             LIMIT 500
         ");

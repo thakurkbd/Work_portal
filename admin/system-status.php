@@ -242,7 +242,7 @@ try {
         LEFT JOIN users u ON u.id = ll.user_id
         WHERE ll.status = 'success'
           AND ll.created_at >= DATE_SUB(NOW(), INTERVAL 15 MINUTE)
-        GROUP BY ll.user_id
+        GROUP BY ll.user_id, u.full_name, u.email
         ORDER BY last_seen DESC
         LIMIT 5
     ");
