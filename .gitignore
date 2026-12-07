@@ -1,5 +1,6 @@
 # Local & runtime directories
 .claude/
+.vercel/
 sessions/
 logs/
 backups/

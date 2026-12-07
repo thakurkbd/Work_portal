@@ -152,7 +152,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $pdo->commit();
 
-            $verifyLink = 'http://' . $_SERVER['HTTP_HOST'] . '/work-portal/public/verify-email.php?token=' . $token;
+            $scheme = ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')) ? 'https' : 'http';
+            $verifyLink = $scheme . '://' . $_SERVER['HTTP_HOST'] . '/work-portal/public/verify-email.php?token=' . $token;
             $sent = sendVerificationEmail($old['email'], $old['full_name'], $verifyLink, $empCode);
 
             $_SESSION['register_success'] = [

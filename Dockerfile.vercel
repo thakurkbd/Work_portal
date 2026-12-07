@@ -1,0 +1,52 @@
+FROM php:8.2-apache
+
+# Install system dependencies and required PHP extensions
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libfreetype6-dev \
+    libjpeg62-turbo-dev \
+    libpng-dev \
+    libzip-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install -j"$(nproc)" pdo_mysql mysqli zip gd opcache \
+    && rm -rf /var/lib/apt/lists/*
+
+# Enable Apache modules required by .htaccess
+RUN a2enmod rewrite headers
+
+# Configure Apache VirtualHost (supports both / and /work-portal/)
+RUN printf '<VirtualHost *:80>\n\
+    ServerAdmin webmaster@localhost\n\
+    DocumentRoot /var/www/html\n\
+    Alias /work-portal /var/www/html\n\
+\n\
+    <Directory /var/www/html>\n\
+        Options -Indexes +FollowSymLinks\n\
+        AllowOverride All\n\
+        Require all granted\n\
+    </Directory>\n\
+\n\
+    ErrorLog /dev/stderr\n\
+    CustomLog /dev/stdout combined\n\
+</VirtualHost>\n' > /etc/apache2/sites-available/000-default.conf
+
+# Production PHP settings (logs to stderr for Vercel runtime logs)
+RUN printf 'display_errors = Off\n\
+log_errors = On\n\
+error_log = /dev/stderr\n\
+expose_php = Off\n\
+upload_max_filesize = 16M\n\
+post_max_size = 16M\n\
+session.cookie_httponly = 1\n\
+session.use_strict_mode = 1\n' > "$PHP_INI_DIR/conf.d/work-portal.ini"
+
+WORKDIR /var/www/html
+COPY . /var/www/html/
+
+# Ensure runtime directories exist and are writable by Apache
+RUN mkdir -p uploads/avatars uploads/chat uploads/resumes logs sessions \
+    && chown -R www-data:www-data uploads logs sessions \
+    && chmod -R 775 uploads logs sessions
+
+EXPOSE 80
+
+CMD ["sh", "-c", "PORT=${PORT:-80}; sed -i \"s/Listen 80/Listen ${PORT}/\" /etc/apache2/ports.conf; sed -i \"s/<VirtualHost \\*:[0-9]\\+>/<VirtualHost *:${PORT}>/\" /etc/apache2/sites-available/000-default.conf; exec apache2-foreground"]

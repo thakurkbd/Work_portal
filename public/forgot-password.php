@@ -58,7 +58,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ]);
 
                 // Build reset link
-                $resetLink = 'http://' . $_SERVER['HTTP_HOST'] . '/work-portal/public/reset-password.php?token=' . $token;
+                $scheme = ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')) ? 'https' : 'http';
+                $resetLink = $scheme . '://' . $_SERVER['HTTP_HOST'] . '/work-portal/public/reset-password.php?token=' . $token;
 
                 // Send email
                 $sent = sendPasswordResetEmail($email, $user['full_name'], $resetLink);

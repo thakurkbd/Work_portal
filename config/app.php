@@ -4,13 +4,25 @@
  */
 
 // Environment
-define('APP_ENV', 'development'); // development | production
-define('APP_DEBUG', true);
+$appEnv = getenv('APP_ENV') ?: (getenv('VERCEL') ? 'production' : 'development');
+define('APP_ENV', $appEnv); // development | production
+$appDebug = getenv('APP_DEBUG');
+define('APP_DEBUG', $appDebug !== false ? filter_var($appDebug, FILTER_VALIDATE_BOOLEAN) : (APP_ENV === 'development'));
 define('APP_VERSION', '2.0.0');
 
 // Paths
 define('BASE_PATH', dirname(__DIR__));
-define('BASE_URL', 'http://localhost/work-portal');
+$envBaseUrl = getenv('BASE_URL');
+if ($envBaseUrl !== false && $envBaseUrl !== '') {
+    $resolvedBaseUrl = rtrim($envBaseUrl, '/');
+} elseif (!empty($_SERVER['HTTP_HOST'])) {
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    $resolvedBaseUrl = ($isHttps ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . '/work-portal';
+} else {
+    $resolvedBaseUrl = 'http://localhost/work-portal';
+}
+define('BASE_URL', $resolvedBaseUrl);
 define('UPLOAD_PATH', BASE_PATH . '/uploads');
 define('UPLOAD_URL', BASE_URL . '/uploads');
 define('LOG_PATH', BASE_PATH . '/logs');
@@ -49,5 +61,8 @@ if (APP_ENV === 'development') {
     error_reporting(0);
     ini_set('display_errors', 0);
     ini_set('log_errors', 1);
-    ini_set('error_log', LOG_PATH . '/php-errors.log');
+    $logTarget = (is_dir(LOG_PATH) && is_writable(LOG_PATH))
+        ? LOG_PATH . '/php-errors.log'
+        : 'php://stderr';
+    ini_set('error_log', $logTarget);
 }

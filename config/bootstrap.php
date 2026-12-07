@@ -12,12 +12,14 @@ require_once __DIR__ . '/database.php';
 // SECURE SESSION START
 // ============================================================
 if (session_status() === PHP_SESSION_NONE) {
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
     session_name(defined('SESSION_NAME') ? SESSION_NAME : 'WORKPORTAL_SESSID');
     session_set_cookie_params([
         'lifetime' => defined('SESSION_LIFETIME') ? SESSION_LIFETIME : 7200,
         'path'     => '/',
         'domain'   => '',
-        'secure'   => false, // true in production with HTTPS
+        'secure'   => $isHttps,
         'httponly' => true,
         'samesite' => 'Lax'
     ]);

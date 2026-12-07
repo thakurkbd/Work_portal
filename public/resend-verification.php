@@ -37,7 +37,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->prepare("INSERT INTO email_verifications (user_id, email, token, expires_at) VALUES (?, ?, ?, ?)")
                 ->execute([$user['id'], $email, $token, $expiresAt]);
 
-            $verifyLink = 'http://' . $_SERVER['HTTP_HOST'] . '/work-portal/public/verify-email.php?token=' . $token;
+            $scheme = ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')) ? 'https' : 'http';
+            $verifyLink = $scheme . '://' . $_SERVER['HTTP_HOST'] . '/work-portal/public/verify-email.php?token=' . $token;
 
             // Send email
             require_once __DIR__ . '/register.php'; // can't — already includes
