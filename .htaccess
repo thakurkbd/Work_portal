@@ -3,10 +3,10 @@ RewriteEngine On
 RewriteBase /work-portal/
 
 # Keep private project files and folders inaccessible over HTTP.
-<FilesMatch "(?i)(^\.htaccess(?:\.txt)?$|^\.dockerignore$|^Dockerfile\.vercel$|^Containerfile\.vercel$|^vercel\.json$|\.(?:env|md|log|sql)$)">
+<FilesMatch "(?i)(^\.htaccess(?:\.txt)?$|^\.dockerignore$|^Dockerfile\.vercel$|^Containerfile\.vercel$|^vercel\.json$|^\.env(?:\..*)?$|\.(?:env|md|log|sql)$)">
     Require all denied
 </FilesMatch>
-RewriteRule ^(?:config|includes|logs|backups|sessions)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:config|includes|logs|backups|sessions|migrations|scripts|\.github)(?:/|$) - [F,L,NC]
 
 # Keep PHP files as the implementation, but expose extensionless URLs.
 RewriteCond %{THE_REQUEST} \s/+(.+?)\.php(?:[?\s]) [NC]

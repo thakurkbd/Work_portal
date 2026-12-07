@@ -10,6 +10,7 @@ admin/backup_*.sql
 config/database.local.php
 .env
 .env.*
+!.env.example
 
 # Personal uploads (keep branding assets)
 uploads/resumes/

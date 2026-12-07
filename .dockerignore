@@ -1,10 +1,13 @@
 .git/
+.github/
 .gitignore
 .claude/
 .vercel/
 logs/
 backups/
 sessions/
+migrations/
+scripts/
 config/database.local.php
 .env
 .env.*

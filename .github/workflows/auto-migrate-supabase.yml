@@ -1,0 +1,42 @@
+name: Auto Migrate Supabase DB
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'migrations/**'
+      - 'work_portal_postgres.sql'
+      - 'scripts/migrate.php'
+  workflow_dispatch:
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP with pdo_pgsql
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_pgsql, pgsql
+          coverage: none
+
+      - name: Check SUPABASE_DB_URL secret
+        id: check_secret
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "SUPABASE_DB_URL secret is not set yet. Skipping auto-migration."
+            echo "ready=false" >> $GITHUB_OUTPUT
+          else
+            echo "ready=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Run Supabase PostgreSQL migrations
+        if: steps.check_secret.outputs.ready == 'true'
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: php scripts/migrate.php
