@@ -245,8 +245,8 @@ CREATE TABLE "audit_logs" (
   "module" VARCHAR(50) NOT NULL,
   "entity_type" VARCHAR(50) DEFAULT NULL,
   "entity_id" INTEGER DEFAULT NULL,
-  "old_values" TEXT DEFAULT NULL CHECK (json_valid(`old_values`)),
-  "new_values" TEXT DEFAULT NULL CHECK (json_valid(`new_values`)),
+  "old_values" TEXT DEFAULT NULL,
+  "new_values" TEXT DEFAULT NULL,
   "description" TEXT DEFAULT NULL,
   "ip_address" VARCHAR(45) DEFAULT NULL,
   "user_agent" VARCHAR(500) DEFAULT NULL,
@@ -583,7 +583,7 @@ CREATE TABLE "homepage_blocks" (
   "block_name" VARCHAR(120) NOT NULL,
   "is_enabled" SMALLINT DEFAULT 1,
   "sort_order" INTEGER DEFAULT 0,
-  "config" TEXT DEFAULT NULL CHECK (json_valid(`config`)),
+  "config" TEXT DEFAULT NULL,
   "updated_at" TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -1496,7 +1496,7 @@ CREATE TABLE "task_templates" (
   "default_priority" VARCHAR(100) DEFAULT 'medium' CHECK ("default_priority" IN ('low','medium','high','critical')),
   "default_due_days" INTEGER DEFAULT 3,
   "estimated_hours" NUMERIC(6,2) DEFAULT 0.00,
-  "checklist" TEXT DEFAULT NULL CHECK (json_valid(`checklist`)),
+  "checklist" TEXT DEFAULT NULL,
   "created_by" INTEGER DEFAULT NULL,
   "is_active" SMALLINT DEFAULT 1,
   "created_at" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
